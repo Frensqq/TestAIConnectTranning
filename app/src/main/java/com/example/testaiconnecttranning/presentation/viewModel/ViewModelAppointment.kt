@@ -202,7 +202,7 @@ class ViewModelAppointment(private val use: UseCase): ViewModel() {
         val newState = if (result is NetworkResult.Success) {
             state.copy(isLoading = false, message = "Запись создана.")
         } else {
-            state.copy(isLoading = false, message = errorMessage(result))
+            state.copy(isLoading = false, message = "Запись не создана.")
         }
         updateState(newState)
     }
