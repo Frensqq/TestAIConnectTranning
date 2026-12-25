@@ -192,12 +192,12 @@ class ViewModelAppointment(private val use: UseCase): ViewModel() {
         updateState(state.copy(selectedSlot = slot))
     }
 
-    fun postAppointment() = viewModelScope.launch {
+    fun postAppointmentView() = viewModelScope.launch {
+        updateState(state.copy(isLoading = true, message = "Загрузка"))
         val petId = state.selectedPet?.id ?: return@launch
         val doctorId = state.selectedDoctor?.id ?: return@launch
         val serviceId = state.selectedService?.id ?: return@launch
         val start = state.selectedSlot?.start ?: return@launch
-        updateState(state.copy(isLoading = true, message = ""))
         val result = use.postAppointment(petId, doctorId, serviceId, start, "")
         val newState = if (result is NetworkResult.Success) {
             state.copy(isLoading = false, message = "Запись создана.")

@@ -162,7 +162,7 @@ fun MainScreen(viewModel: ViewModelAppointment){
                 }
             }
             Button(
-                onClick = { viewModel.postAppointment() },
+                onClick = { viewModel.postAppointmentView() },
                 enabled = !state.isLoading && state.selectedSlot != null,
                 modifier = Modifier.fillMaxWidth()
             ) { Text("Записаться") }
