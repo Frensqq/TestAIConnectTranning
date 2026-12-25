@@ -16,7 +16,7 @@ class ServiceClassifierImpl(context: Context): ServiceClassifier {
 
 
     init {
-        val modelByte = context.assets.open("model.tfile")
+        val modelByte = context.assets.open("model.tflite")
             .use { it.readBytes() }
 
         val modelBuffer = ByteBuffer.allocateDirect(modelByte.size)

@@ -15,11 +15,12 @@ class TextProcessor(context: Context) {
 
     fun processor(text: String): Array<IntArray>{
 
-        val tokens = text.lowercase()
+        val tokens = text
+            .lowercase()
             .replace('ё','е')
-            .split(Regex("^[а-яa-z0-9]"))
+            .split(Regex("[^а-яa-z0-9]+"))
             .filter { it.isNotEmpty() }
-            .take(5)
+            .map{it.take(5)}
 
         val indexes = tokens.map {
             vocab[it]?: 1

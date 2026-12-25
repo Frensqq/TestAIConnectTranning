@@ -171,7 +171,7 @@ class ViewModelAppointment(private val use: UseCase): ViewModel() {
         updateState(state.copy(date = date, slots = emptyList(), selectedSlot = null))
     }
 
-    fun onLoadSlots() = viewModelScope.launch {
+    fun loadSlots() = viewModelScope.launch {
         updateState(state.copy(isLoading = true, message = ""))
         val result = use.getSlots(state.selectedDoctor?.id ?:"", state.date)
         val newState = if (result is NetworkResult.Success) {
