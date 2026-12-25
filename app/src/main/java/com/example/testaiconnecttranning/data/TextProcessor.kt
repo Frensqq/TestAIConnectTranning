@@ -4,7 +4,7 @@ import android.content.Context
 
 class TextProcessor(context: Context) {
 
-    val vocab:Map<String, Int> = context.assets
+    private val vocab:Map<String, Int> = context.assets
         .open("vocab.txt")
         .bufferedReader()
         .useLines { line->
